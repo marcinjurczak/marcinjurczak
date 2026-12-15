@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="96" viewBox="0 0 880 96" role="img" aria-label="Git Push to Cloudflare Tunnel to FluxCD to k3s to Prometheus to Kromgo to This README">
+  <title>Live Homelab Telemetry Pipeline</title>
+  <defs>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-accent-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0969da"/>
+    </marker>
+    <style>
+      .node {
+        font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-size: 11px;
+      }
+      .edge-label {
+        font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-size: 9.5px;
+      }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="95" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+
+  <line x1="88" y1="48" x2="140" y2="48" stroke="#57606a" stroke-width="1.4" marker-end="url(#arrow-light)"/>
+  <text x="114.0" y="39" text-anchor="middle" class="edge-label" fill="#57606a">Webhook</text>
+  <line x1="272" y1="48" x2="288" y2="48" stroke="#57606a" stroke-width="1.4" marker-end="url(#arrow-light)"/>
+  <line x1="352" y1="48" x2="368" y2="48" stroke="#57606a" stroke-width="1.4" marker-end="url(#arrow-light)"/>
+  <line x1="508" y1="48" x2="524" y2="48" stroke="#57606a" stroke-width="1.4" marker-end="url(#arrow-light)"/>
+  <line x1="612" y1="48" x2="628" y2="48" stroke="#57606a" stroke-width="1.4" marker-end="url(#arrow-light)"/>
+  <line x1="694" y1="48" x2="764" y2="48" stroke="#0969da" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-accent-light)"/>
+  <text x="729.0" y="39" text-anchor="middle" class="edge-label" fill="#0969da">Live Badges</text>
+  <rect x="16" y="28" width="72" height="40" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="52.0" y="52" text-anchor="middle" class="node" fill="#1f2328">Git Push</text>
+  <rect x="142" y="28" width="130" height="40" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="207.0" y="52" text-anchor="middle" class="node" fill="#1f2328">Cloudflare Tunnel</text>
+  <rect x="290" y="28" width="62" height="40" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="321.0" y="52" text-anchor="middle" class="node" fill="#1f2328">FluxCD</text>
+  <rect x="370" y="28" width="138" height="40" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="439.0" y="52" text-anchor="middle" class="node" fill="#1f2328">k3s · minipc + rpi</text>
+  <rect x="526" y="28" width="86" height="40" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="569.0" y="52" text-anchor="middle" class="node" fill="#1f2328">Prometheus</text>
+  <rect x="630" y="28" width="64" height="40" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1.4"/>
+  <text x="662.0" y="52" text-anchor="middle" class="node" fill="#1f2328">Kromgo</text>
+  <rect x="766" y="28" width="98" height="40" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="1.4"/>
+  <text x="815.0" y="52" text-anchor="middle" class="node" fill="#0969da" font-weight="600">This README</text>
+</svg>
