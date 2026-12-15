@@ -622,7 +622,7 @@ def render_flux_dag_svg(theme_name: str) -> str:
         (806, 86, 58, "apps", None, True),
     ]
 
-    # All 15 exact dependency edges from marcinjurczak/homelab
+    # All 12 exact dependency edges from marcinjurczak/homelab
     paths = [
         # bootstrap -> infra-sources
         "M 96 104 L 118 104",
@@ -630,21 +630,17 @@ def render_flux_dag_svg(theme_name: str) -> str:
         "M 228 96 C 246 96, 246 42, 264 42",
         "M 228 104 L 264 104",
         "M 228 112 C 246 112, 246 166, 264 166",
-        # infra-network -> gateway, observability, platform
+        # infra-network -> gateway
         "M 410 42 L 460 42",
-        "M 410 46 C 436 46, 434 95, 460 95",
-        "M 410 51 C 442 51, 430 156, 460 156",
         # infra-storage -> observability, platform
         "M 410 104 L 460 104",
-        "M 410 110 C 436 110, 434 166, 460 166",
+        "M 410 112 C 436 112, 434 158, 460 158",
         # infra-controllers -> platform
-        "M 410 166 C 434 166, 434 174, 460 174",
-        # infra-controllers -> infra-configs (clean route beneath infra-platform)
-        "M 410 175 C 434 175, 434 204, 462 204 L 620 204 C 644 204, 644 117, 660 117",
+        "M 410 168 L 460 168",
         # gateway, observability, platform -> infra-configs
-        "M 620 42 C 640 42, 640 94, 660 94",
+        "M 620 42 C 640 42, 640 96, 660 96",
         "M 620 104 L 660 104",
-        "M 620 166 C 640 166, 640 111, 660 111",
+        "M 620 166 C 640 166, 640 112, 660 112",
         # infra-configs -> apps
         "M 782 104 L 804 104",
     ]
@@ -675,7 +671,7 @@ def render_flux_dag_svg(theme_name: str) -> str:
             f'fill="{text_fill}"{weight}>{esc(label)}</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="226" viewBox="0 0 880 226" role="img" aria-label="FluxCD parallel Kustomization reconciliation DAG">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="208" viewBox="0 0 880 208" role="img" aria-label="FluxCD parallel Kustomization reconciliation DAG">
   <title>FluxCD GitOps Reconciliation DAG</title>
   <defs>
     <marker id="dag-arrow-{theme_name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
@@ -689,7 +685,7 @@ def render_flux_dag_svg(theme_name: str) -> str:
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="879" height="225" rx="10" fill="{t['panel']}" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="879" height="207" rx="10" fill="{t['panel']}" stroke="{t['border']}" stroke-width="1"/>
 
 {chr(10).join(edge_svg)}
 {chr(10).join(node_svg)}
