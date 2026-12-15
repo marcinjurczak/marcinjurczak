@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="208" viewBox="0 0 880 208" role="img" aria-label="FluxCD parallel Kustomization reconciliation DAG">
+  <title>FluxCD GitOps Reconciliation DAG</title>
+  <defs>
+    <marker id="dag-arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#8b949e"/>
+    </marker>
+    <style>
+      .node {
+        font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-size: 10.8px;
+      }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="207" rx="10" fill="#12171e" stroke="#30363d" stroke-width="1"/>
+
+  <path d="M 96 104 L 118 104" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <path d="M 228 96 C 246 96, 246 42, 264 42" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <path d="M 228 104 L 264 104" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <path d="M 228 112 C 246 112, 246 166, 264 166" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <path d="M 410 42 L 460 42" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <path d="M 410 104 L 460 104" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <path d="M 410 112 C 436 112, 434 158, 460 158" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <path d="M 410 168 L 460 168" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <path d="M 620 42 C 640 42, 640 96, 660 96" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <path d="M 620 104 L 660 104" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <path d="M 620 166 C 640 166, 640 112, 660 112" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <path d="M 782 104 L 804 104" fill="none" stroke="#8b949e" stroke-width="1.35" opacity="0.88" marker-end="url(#dag-arrow-dark)"/>
+  <rect x="16" y="86" width="80" height="36" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1.4"/>
+  <text x="56.0" y="108" text-anchor="middle" class="node" fill="#e6edf3">bootstrap</text>
+  <rect x="120" y="86" width="108" height="36" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1.4"/>
+  <text x="174.0" y="108" text-anchor="middle" class="node" fill="#e6edf3">infra-sources</text>
+  <rect x="266" y="24" width="144" height="36" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1.4"/>
+  <circle cx="277" cy="42" r="2.8" fill="#3fb950"/>
+  <text x="343.0" y="46" text-anchor="middle" class="node" fill="#e6edf3">infra-network</text>
+  <rect x="266" y="86" width="144" height="36" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1.4"/>
+  <circle cx="277" cy="104" r="2.8" fill="#3fb950"/>
+  <text x="343.0" y="108" text-anchor="middle" class="node" fill="#e6edf3">infra-storage</text>
+  <rect x="266" y="148" width="144" height="36" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1.4"/>
+  <circle cx="277" cy="166" r="2.8" fill="#3fb950"/>
+  <text x="343.0" y="170" text-anchor="middle" class="node" fill="#e6edf3">infra-controllers</text>
+  <rect x="462" y="24" width="158" height="36" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1.4"/>
+  <circle cx="473" cy="42" r="2.8" fill="#39c5cf"/>
+  <text x="546.0" y="46" text-anchor="middle" class="node" fill="#e6edf3">infra-gateway</text>
+  <rect x="462" y="86" width="158" height="36" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1.4"/>
+  <circle cx="473" cy="104" r="2.8" fill="#39c5cf"/>
+  <text x="546.0" y="108" text-anchor="middle" class="node" fill="#e6edf3">infra-observability</text>
+  <rect x="462" y="148" width="158" height="36" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1.4"/>
+  <circle cx="473" cy="166" r="2.8" fill="#39c5cf"/>
+  <text x="546.0" y="170" text-anchor="middle" class="node" fill="#e6edf3">infra-platform</text>
+  <rect x="662" y="86" width="120" height="36" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1.4"/>
+  <circle cx="673" cy="104" r="2.8" fill="#d29922"/>
+  <text x="727.0" y="108" text-anchor="middle" class="node" fill="#e6edf3">infra-configs</text>
+  <rect x="806" y="86" width="58" height="36" rx="6" fill="#13233a" stroke="#58a6ff" stroke-width="1.4"/>
+  <text x="835.0" y="108" text-anchor="middle" class="node" fill="#58a6ff" font-weight="600">apps</text>
+</svg>

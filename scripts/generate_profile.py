@@ -102,6 +102,7 @@ THEMES: dict[str, dict[str, Any]] = {
         "hex_stroke": "#39c5cf",
         "hex_inner": "#58a6ff",
         "hex_fill": "#16202c",
+        "accent_fill": "#13233a",
         "node_fill": "#0d1117",
         "tmux_bg": "#161b22",
         "tmux_badge_bg": "#238636",
@@ -136,6 +137,7 @@ THEMES: dict[str, dict[str, Any]] = {
         "hex_stroke": "#0969da",
         "hex_inner": "#0e7490",
         "hex_fill": "#eaf3ff",
+        "accent_fill": "#ddf4ff",
         "node_fill": "#ffffff",
         "tmux_bg": "#f6f8fa",
         "tmux_badge_bg": "#1a7f37",
@@ -522,6 +524,175 @@ def render_svg(user: dict[str, Any], theme_name: str, now: dt.datetime) -> str:
 """
 
 
+def render_telemetry_flow_svg(theme_name: str) -> str:
+    """Render adaptive dark/light SVG for the GitOps -> Prometheus -> Kromgo badge flow."""
+    t = THEMES[theme_name]
+    nodes = [
+        (16, 72, "Git Push", False),
+        (142, 130, "Cloudflare Tunnel", False),
+        (290, 62, "FluxCD", False),
+        (370, 138, "k3s · minipc + rpi", False),
+        (526, 86, "Prometheus", False),
+        (630, 64, "Kromgo", False),
+        (766, 98, "This README", True),
+    ]
+    edges = [
+        (88, 140, "Webhook", False),
+        (272, 288, None, False),
+        (352, 368, None, False),
+        (508, 524, None, False),
+        (612, 628, None, False),
+        (694, 764, "Live Badges", True),
+    ]
+
+    edge_svg: list[str] = []
+    for x1, x2, label, is_accent in edges:
+        stroke = t["key"] if is_accent else t["text_dim"]
+        dash = ' stroke-dasharray="4 3"' if is_accent else ""
+        marker = f"url(#arrow-accent-{theme_name})" if is_accent else f"url(#arrow-{theme_name})"
+        edge_svg.append(
+            f'  <line x1="{x1}" y1="48" x2="{x2}" y2="48" stroke="{stroke}" '
+            f'stroke-width="1.4"{dash} marker-end="{marker}"/>'
+        )
+        if label:
+            mx = (x1 + x2) / 2
+            lbl_color = t["key"] if is_accent else t["text_dim"]
+            edge_svg.append(
+                f'  <text x="{mx:.1f}" y="39" text-anchor="middle" class="edge-label" '
+                f'fill="{lbl_color}">{esc(label)}</text>'
+            )
+
+    node_svg: list[str] = []
+    for x, w, label, is_accent in nodes:
+        fill = t["accent_fill"] if is_accent else t["bg"]
+        stroke = t["key"] if is_accent else t["border"]
+        text_fill = t["key"] if is_accent else t["text"]
+        weight = ' font-weight="600"' if is_accent else ""
+        cx = x + w / 2
+        node_svg.append(
+            f'  <rect x="{x}" y="28" width="{w}" height="40" rx="6" fill="{fill}" '
+            f'stroke="{stroke}" stroke-width="1.4"/>\n'
+            f'  <text x="{cx:.1f}" y="52" text-anchor="middle" class="node" '
+            f'fill="{text_fill}"{weight}>{esc(label)}</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="96" viewBox="0 0 880 96" role="img" aria-label="Git Push to Cloudflare Tunnel to FluxCD to k3s to Prometheus to Kromgo to This README">
+  <title>Live Homelab Telemetry Pipeline</title>
+  <defs>
+    <marker id="arrow-{theme_name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="{t['text_dim']}"/>
+    </marker>
+    <marker id="arrow-accent-{theme_name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="{t['key']}"/>
+    </marker>
+    <style>
+      .node {{
+        font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-size: 11px;
+      }}
+      .edge-label {{
+        font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-size: 9.5px;
+      }}
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="95" rx="10" fill="{t['panel']}" stroke="{t['border']}" stroke-width="1"/>
+
+{chr(10).join(edge_svg)}
+{chr(10).join(node_svg)}
+</svg>
+"""
+
+
+def render_flux_dag_svg(theme_name: str) -> str:
+    """Render adaptive dark/light SVG for the exact FluxCD Kustomization reconciliation DAG."""
+    t = THEMES[theme_name]
+    # Exact nodes from marcinjurczak/homelab ARCHITECTURE.md & clusters/homelab/
+    nodes = [
+        (16, 86, 80, "bootstrap", None, False),
+        (120, 86, 108, "infra-sources", None, False),
+        (266, 24, 144, "infra-network", t["prompt"], False),
+        (266, 86, 144, "infra-storage", t["prompt"], False),
+        (266, 148, 144, "infra-controllers", t["prompt"], False),
+        (462, 24, 158, "infra-gateway", t["accent"], False),
+        (462, 86, 158, "infra-observability", t["accent"], False),
+        (462, 148, 158, "infra-platform", t["accent"], False),
+        (662, 86, 120, "infra-configs", t["warn"], False),
+        (806, 86, 58, "apps", None, True),
+    ]
+
+    # All 12 exact dependency edges from marcinjurczak/homelab
+    paths = [
+        # bootstrap -> infra-sources
+        "M 96 104 L 118 104",
+        # infra-sources -> network, storage, controllers
+        "M 228 96 C 246 96, 246 42, 264 42",
+        "M 228 104 L 264 104",
+        "M 228 112 C 246 112, 246 166, 264 166",
+        # infra-network -> gateway
+        "M 410 42 L 460 42",
+        # infra-storage -> observability, platform
+        "M 410 104 L 460 104",
+        "M 410 112 C 436 112, 434 158, 460 158",
+        # infra-controllers -> platform
+        "M 410 168 L 460 168",
+        # gateway, observability, platform -> infra-configs
+        "M 620 42 C 640 42, 640 96, 660 96",
+        "M 620 104 L 660 104",
+        "M 620 166 C 640 166, 640 112, 660 112",
+        # infra-configs -> apps
+        "M 782 104 L 804 104",
+    ]
+
+    edge_svg = [
+        f'  <path d="{d}" fill="none" stroke="{t["text_dim"]}" stroke-width="1.35" '
+        f'opacity="0.88" marker-end="url(#dag-arrow-{theme_name})"/>'
+        for d in paths
+    ]
+
+    node_svg: list[str] = []
+    for x, y, w, label, dot_color, is_accent in nodes:
+        fill = t["accent_fill"] if is_accent else t["bg"]
+        stroke = t["key"] if is_accent else t["border"]
+        text_fill = t["key"] if is_accent else t["text"]
+        weight = ' font-weight="600"' if is_accent else ""
+        cx = x + w / 2 + (5 if dot_color else 0)
+        cy = y + 22
+        dot = (
+            f'\n  <circle cx="{x + 11}" cy="{y + 18}" r="2.8" fill="{dot_color}"/>'
+            if dot_color
+            else ""
+        )
+        node_svg.append(
+            f'  <rect x="{x}" y="{y}" width="{w}" height="36" rx="6" fill="{fill}" '
+            f'stroke="{stroke}" stroke-width="1.4"/>{dot}\n'
+            f'  <text x="{cx:.1f}" y="{cy}" text-anchor="middle" class="node" '
+            f'fill="{text_fill}"{weight}>{esc(label)}</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="208" viewBox="0 0 880 208" role="img" aria-label="FluxCD parallel Kustomization reconciliation DAG">
+  <title>FluxCD GitOps Reconciliation DAG</title>
+  <defs>
+    <marker id="dag-arrow-{theme_name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="{t['text_dim']}"/>
+    </marker>
+    <style>
+      .node {{
+        font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        font-size: 10.8px;
+      }}
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="207" rx="10" fill="{t['panel']}" stroke="{t['border']}" stroke-width="1"/>
+
+{chr(10).join(edge_svg)}
+{chr(10).join(node_svg)}
+</svg>
+"""
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate GitHub profile terminal SVGs.")
     parser.add_argument("--username", default=USERNAME, help="GitHub username")
@@ -536,10 +707,15 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for theme_name in ("dark", "light"):
-        svg = render_svg(user, theme_name, now)
-        out_path = out_dir / f"terminal-{theme_name}.svg"
-        out_path.write_text(svg, encoding="utf-8")
-        print(f"Wrote {out_path} ({len(svg)} bytes)")
+        outputs = [
+            (f"terminal-{theme_name}.svg", render_svg(user, theme_name, now)),
+            (f"telemetry-flow-{theme_name}.svg", render_telemetry_flow_svg(theme_name)),
+            (f"flux-dag-{theme_name}.svg", render_flux_dag_svg(theme_name)),
+        ]
+        for filename, svg in outputs:
+            out_path = out_dir / filename
+            out_path.write_text(svg, encoding="utf-8")
+            print(f"Wrote {out_path} ({len(svg)} bytes)")
 
     return 0
 
