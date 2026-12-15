@@ -364,7 +364,7 @@ def render_svg(user: dict[str, Any], theme_name: str, now: dt.datetime) -> str:
         ("platform", "Ansible · SOPS/Age · Tailscale · Authentik"),
         ("observe", "Prometheus · Grafana · Loki · Alloy · Gatus"),
         ("pipeline", "GitHub Actions · ARC · Renovate · Trivy"),
-        ("stack", "Shell · Python · YAML · Elm · C"),
+        ("stack", "Shell · Python · YAML"),
     ]
 
     info_lines: list[str] = []
@@ -512,7 +512,7 @@ def render_svg(user: dict[str, Any], theme_name: str, now: dt.datetime) -> str:
     <text x="39" y="494" text-anchor="middle" class="tmux" fill="{t['tmux_badge_fg']}" font-weight="700">TMUX</text>
     <rect x="74" y="480" width="88" height="20" rx="4" fill="{t['tmux_active_bg']}"/>
     <text x="118" y="494" text-anchor="middle" class="tmux" fill="{t['tmux_active_fg']}" font-weight="600">0:homelab*</text>
-    <text x="176" y="494" class="tmux dim"><tspan>1:startpage</tspan><tspan dx="16">2:mgr</tspan></text>
+    <text x="176" y="494" class="tmux dim"><tspan>1:k9s</tspan><tspan dx="16">2:nvim</tspan></text>
     <text x="866" y="494" text-anchor="end" class="tmux dim"><tspan>Gdańsk, PL</tspan><tspan dx="10">│</tspan><tspan dx="10">synced {esc(synced_str)}</tspan></text>
   </g>
 
