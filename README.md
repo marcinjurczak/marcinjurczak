@@ -6,11 +6,7 @@
   <img alt="marcin@gdansk — GitHub profile terminal" src="./assets/terminal-dark.svg" width="100%" />
 </picture>
 
-<br />
-
 <sub><b>LIVE K3S HOMELAB TELEMETRY</b> · served from <a href="https://github.com/marcinjurczak/homelab"><code>marcinjurczak/homelab</code></a> via Kromgo</sub>
-
-<br /><br />
 
 [![Kubernetes](https://kromgo.jurczak.site/badges/kubernetes_version?v=1)](https://github.com/marcinjurczak/homelab)&nbsp;
 [![Flux](https://kromgo.jurczak.site/badges/flux_version?v=1)](https://github.com/marcinjurczak/homelab)&nbsp;
