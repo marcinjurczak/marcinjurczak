@@ -28,15 +28,11 @@
 
 ### How Those Live Badges Work
 
-```mermaid
-flowchart LR
-    GIT["Git Push"] -->|Webhook| CF["Cloudflare Tunnel"]
-    CF --> FLUX["FluxCD"]
-    FLUX --> K3S["k3s · minipc + rpi"]
-    K3S --> PROM["Prometheus"]
-    PROM --> KROMGO["Kromgo"]
-    KROMGO -.->|Live Badges| README["This README"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-flow-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-flow-light.svg" />
+  <img alt="Git Push → Cloudflare Tunnel → FluxCD → k3s · minipc + rpi → Prometheus → Kromgo → This README" src="./assets/telemetry-flow-dark.svg" width="100%" />
+</picture>
 
 ---
 
@@ -47,20 +43,11 @@ flowchart LR
 
 <br />
 
-```mermaid
-flowchart LR
-    B["bootstrap"] --> S["infra-sources"]
-    S --> NET["infra-network"]
-    S --> STO["infra-storage"]
-    S --> CTL["infra-controllers"]
-
-    NET --> GW["infra-gateway"]
-    NET & STO --> OBS["infra-observability"]
-    NET & STO & CTL --> PLAT["infra-platform"]
-
-    CTL & GW & OBS & PLAT --> CFG["infra-configs"]
-    CFG --> APPS["apps"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/flux-dag-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/flux-dag-light.svg" />
+  <img alt="FluxCD parallel Kustomization reconciliation DAG" src="./assets/flux-dag-dark.svg" width="100%" />
+</picture>
 
 </details>
 
