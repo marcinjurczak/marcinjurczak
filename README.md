@@ -26,10 +26,76 @@
 
 ---
 
-### Featured Projects
+### How Those Live Badges Work
 
-| Project | Description | Stack |
-| :--- | :--- | :--- |
-| [**`homelab`**](https://github.com/marcinjurczak/homelab) | Bare-metal `k3s` GitOps cluster with automated reconciliation, observability, encrypted secrets, self-hosted CI runners, and operational runbooks. | `k3s` · `FluxCD` · `Ansible` · `SOPS/Age` · `Traefik` · `Prometheus` |
-| [**`startpage`**](https://github.com/marcinjurczak/startpage) ([live](https://marcinjurczak.site)) | Minimalist dark monospace browser startpage featuring a live clock, Gdańsk weather, quick search, and categorized bookmarks. | `HTML` · `CSS` · `JavaScript` |
-| [**`mgr`**](https://github.com/marcinjurczak/mgr) ([live](https://marcinjurczak.github.io/mgr/)) | Master's thesis (*"Wykorzystanie języka ELM do tworzenia aplikacji frontendowych"*) exploring purely functional frontend architecture in Elm. | `Elm` · `LaTeX` |
+```mermaid
+flowchart LR
+    GIT["Git Push"] -->|Webhook| CF["Cloudflare Tunnel"]
+    CF --> FLUX["FluxCD"]
+    FLUX --> K3S["k3s · minipc + rpi"]
+    K3S --> PROM["Prometheus"]
+    PROM --> KROMGO["Kromgo"]
+    KROMGO -.->|Live Badges| README["This README"]
+```
+
+---
+
+### Interactive Cluster Explorer
+
+<details>
+<summary><code>❯ flux tree ks homelab</code> — GitOps reconciliation DAG</summary>
+
+<br />
+
+```mermaid
+flowchart LR
+    B["bootstrap"] --> S["infra-sources"]
+    S --> NET["infra-network"]
+    S --> STO["infra-storage"]
+    S --> CTL["infra-controllers"]
+
+    NET --> GW["infra-gateway"]
+    NET & STO --> OBS["infra-observability"]
+    NET & STO & CTL --> PLAT["infra-platform"]
+
+    CTL & GW & OBS & PLAT --> CFG["infra-configs"]
+    CFG --> APPS["apps"]
+```
+
+</details>
+
+<details>
+<summary><code>❯ ls -1 ~/homelab/runbooks</code> — 9 incident-response runbooks</summary>
+
+<br />
+
+- [`cert-manager-expiry.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/cert-manager-expiry.md) — wildcard TLS issuance & Reflector sync
+- [`cnpg-database-unhealthy.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/cnpg-database-unhealthy.md) — CloudNativePG availability, connections & deadlocks
+- [`cnpg-major-upgrade-failed.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/cnpg-major-upgrade-failed.md) — in-place PostgreSQL major upgrade recovery
+- [`dns-degraded.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/dns-degraded.md) — CoreDNS & Blocky HA VIP troubleshooting
+- [`flux-reconciliation-failure.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/flux-reconciliation-failure.md) — `flux-system` controllers & Kustomization recovery
+- [`logging-pipeline-degraded.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/logging-pipeline-degraded.md) — Loki, Alloy, RustFS, Alertmanager, Gatus & Zot
+- [`longhorn-degraded-volume.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/longhorn-degraded-volume.md) — replicated block storage & node degradation
+- [`node-temperature-high.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/node-temperature-high.md) — bare-metal thermal alerts on `minipc` & `rpi`
+- [`traefik-5xx.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/traefik-5xx.md) — Traefik ingress, Authentik ForwardAuth & backend latency
+
+</details>
+
+<details>
+<summary><code>❯ ls -1 ~/homelab/apps</code> — 11 self-hosted workloads</summary>
+
+<br />
+
+[`gatus`](https://github.com/marcinjurczak/homelab/tree/main/apps/gatus) ·
+[`gotify`](https://github.com/marcinjurczak/homelab/tree/main/apps/gotify) ·
+[`home-assistant`](https://github.com/marcinjurczak/homelab/tree/main/apps/home-assistant) ·
+[`immich`](https://github.com/marcinjurczak/homelab/tree/main/apps/immich) ·
+[`mealie`](https://github.com/marcinjurczak/homelab/tree/main/apps/mealie) ·
+[`media`](https://github.com/marcinjurczak/homelab/tree/main/apps/media) ·
+[`minecraft`](https://github.com/marcinjurczak/homelab/tree/main/apps/minecraft) ·
+[`n8n`](https://github.com/marcinjurczak/homelab/tree/main/apps/n8n) ·
+[`nextcloud`](https://github.com/marcinjurczak/homelab/tree/main/apps/nextcloud) ·
+[`stirling-pdf`](https://github.com/marcinjurczak/homelab/tree/main/apps/stirling-pdf) ·
+[`vaultwarden`](https://github.com/marcinjurczak/homelab/tree/main/apps/vaultwarden)
+
+</details>
