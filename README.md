@@ -48,7 +48,7 @@
 </details>
 
 <details>
-<summary><code>❯ ls -1 ~/homelab/runbooks</code> — 9 incident-response runbooks</summary>
+<summary><code>❯ ls ~/homelab/runbooks</code> — 9 incident-response runbooks</summary>
 
 <br />
 
@@ -65,7 +65,7 @@
 </details>
 
 <details>
-<summary><code>❯ ls -1 ~/homelab/apps</code> — 11 self-hosted workloads</summary>
+<summary><code>❯ ls ~/homelab/apps</code> — 11 self-hosted workloads</summary>
 
 <br />
 
