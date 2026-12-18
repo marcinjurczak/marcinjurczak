@@ -108,15 +108,15 @@
 
     <line x1="314" y1="238" x2="850" y2="238" stroke="#e5e9ee" stroke-width="1" stroke-dasharray="3 3"/>
 
-    <text x="314" y="258" class="mono accent">contribs</text><text x="394" y="258" class="mono dim">:</text><text x="408" y="258" class="mono val">1,688 (12m) · 1,538 commits · 147 PRs</text>
-    <text x="314" y="278" class="mono accent">streak</text><text x="394" y="278" class="mono dim">:</text><text x="408" y="278" class="mono val">8d current · 13d best</text>
+    <text x="314" y="258" class="mono accent">contribs</text><text x="394" y="258" class="mono dim">:</text><text x="408" y="258" class="mono val">1,689 (12m) · 1,538 commits · 148 PRs</text>
+    <text x="314" y="278" class="mono accent">streak</text><text x="394" y="278" class="mono dim">:</text><text x="408" y="278" class="mono val">9d current · 13d best</text>
     <text x="314" y="298" class="mono accent">latest</text><text x="394" y="298" class="mono dim">:</text><text x="408" y="298" class="mono val">cv · Enable GitHub Pages deployment for CV PDF</text>
 
     <!-- Section divider before contribution heatmap -->
     <line x1="28" y1="318" x2="852" y2="318" stroke="#e5e9ee" stroke-width="1"/>
 
     <!-- Heatmap header & legend -->
-    <text x="28" y="344" class="mono"><tspan class="prompt">$ </tspan><tspan class="val">git log --since="1 year ago"</tspan><tspan class="dim" dx="12"># 1,688 contributions</tspan></text>
+    <text x="28" y="344" class="mono"><tspan class="prompt">$ </tspan><tspan class="val">git log --since="1 year ago"</tspan><tspan class="dim" dx="12"># 1,689 contributions</tspan></text>
     <text x="732" y="345" text-anchor="end" class="mono subtle">Less</text>
     <rect x="740" y="336" width="10.5" height="10.5" rx="2" fill="#ebedf0" stroke="#dde2e7" stroke-width="0.6"/>
     <rect x="754" y="336" width="10.5" height="10.5" rx="2" fill="#9be9a8"/>
@@ -495,6 +495,7 @@
     <rect x="834.0" y="385.0" width="11.5" height="11.5" rx="2.5" fill="#40c463"/>
     <rect x="834.0" y="399.5" width="11.5" height="11.5" rx="2.5" fill="#40c463"/>
     <rect x="834.0" y="414.0" width="11.5" height="11.5" rx="2.5" fill="#9be9a8"/>
+    <rect x="834.0" y="428.5" width="11.5" height="11.5" rx="2.5" fill="#9be9a8"/>
 
     <!-- Tmux-style status bar -->
     <rect x="0" y="474" width="880" height="32" fill="#f6f8fa"/>
@@ -504,7 +505,7 @@
     <rect x="74" y="480" width="88" height="20" rx="4" fill="#e6edf3"/>
     <text x="118" y="494" text-anchor="middle" class="tmux" fill="#1f2328" font-weight="600">0:homelab*</text>
     <text x="176" y="494" class="tmux dim"><tspan>1:k9s</tspan><tspan dx="16">2:nvim</tspan></text>
-    <text x="866" y="494" text-anchor="end" class="tmux dim"><tspan>Gdańsk, PL</tspan><tspan dx="10">│</tspan><tspan dx="10">synced 2026-12-17</tspan></text>
+    <text x="866" y="494" text-anchor="end" class="tmux dim"><tspan>Gdańsk, PL</tspan><tspan dx="10">│</tspan><tspan dx="10">synced 2026-12-18</tspan></text>
   </g>
 
   <!-- Crisp outer border -->
