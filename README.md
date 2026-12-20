@@ -48,19 +48,26 @@
 </details>
 
 <details>
-<summary><code>❯ ls ~/homelab/runbooks</code> — 9 incident-response runbooks</summary>
+<summary><code>❯ ls ~/homelab/runbooks</code> — 16 incident-response runbooks</summary>
 
 <br />
 
+- [`alertmanager-watchdog-down.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/alertmanager-watchdog-down.md) — Alertmanager, Prometheus Watchdog & Gatus deadman switch
+- [`authentik-sso-outage.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/authentik-sso-outage.md) — Authentik SSO, Traefik ForwardAuth & Jellyfin LDAP outpost
 - [`cert-manager-expiry.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/cert-manager-expiry.md) — wildcard TLS issuance & Reflector sync
 - [`cnpg-database-unhealthy.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/cnpg-database-unhealthy.md) — CloudNativePG availability, connections & deadlocks
 - [`cnpg-major-upgrade-failed.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/cnpg-major-upgrade-failed.md) — in-place PostgreSQL major upgrade recovery
 - [`dns-degraded.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/dns-degraded.md) — CoreDNS & Blocky HA VIP troubleshooting
+- [`etcd-quorum-degraded.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/etcd-quorum-degraded.md) — 3-member k3s embedded `etcd` quorum, fsync latency & quota
 - [`flux-reconciliation-failure.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/flux-reconciliation-failure.md) — `flux-system` controllers & Kustomization recovery
-- [`logging-pipeline-degraded.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/logging-pipeline-degraded.md) — Loki, Alloy, RustFS, Alertmanager, Gatus & Zot
+- [`logging-pipeline-degraded.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/logging-pipeline-degraded.md) — Loki, RustFS S3 & Grafana Alloy log pipeline
 - [`longhorn-degraded-volume.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/longhorn-degraded-volume.md) — replicated block storage & node degradation
+- [`metallb-kube-vip-outage.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/metallb-kube-vip-outage.md) — MetalLB L2 VIPs & `kube-vip-ds` control-plane API VIP
 - [`node-temperature-high.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/node-temperature-high.md) — bare-metal thermal alerts on `minipc` & `rpi`
+- [`observability-self-monitoring-degraded.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/observability-self-monitoring-degraded.md) — Alertmanager delivery, Prometheus scrape pools & Gatus
+- [`remote-ingress-tailscale-cloudflare-down.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/remote-ingress-tailscale-cloudflare-down.md) — Tailscale connectors/API proxy & Cloudflare Tunnel
 - [`traefik-5xx.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/traefik-5xx.md) — Traefik ingress, Authentik ForwardAuth & backend latency
+- [`zot-registry-degraded.md`](https://github.com/marcinjurczak/homelab/blob/main/runbooks/zot-registry-degraded.md) — Zot OCI container registry & pull-through cache
 
 </details>
 
